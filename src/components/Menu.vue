@@ -177,6 +177,7 @@
           <!-- Users -->
           <li class="headline">Players</li>
           <li @click="addPlayer" v-if="players.length < 20">Add<em>[A]</em></li>
+          <li @click="addRandomPlayers">Add Random<em>[A]</em></li>
           <li v-if="!session.isSpectator" @click="toggleSelfNaming">
             Allow Self-Naming
             <em
@@ -376,6 +377,24 @@ export default {
       const name = prompt("Player name", "Player " + (this.players.length + 1));
       if (name) {
         this.$store.commit("players/add", name);
+      }
+    },
+    addRandomPlayers() {
+      if (this.session.isSpectator) return;
+      this.$store.commit("players/clear");
+      const number = prompt("How many players to add? 1-20");
+      if (Number.isInteger(parseInt(number)) === false) {
+        return;
+      }
+
+      if (parseInt(number) < 1 || parseInt(number) > 20) {
+        return;
+      }
+
+      if (parseInt(number)) {
+        for (let i = 0; i < parseInt(number); i++) {
+          this.$store.commit("players/add", Math.random().toString(36).slice(2));
+        }
       }
     },
     lowerHands() {
